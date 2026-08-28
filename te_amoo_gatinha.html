@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Te amoooo gathinhaa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9ec7, #ff6fa5, #ffb6d9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+    position: relative;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 3em;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7), 3px 3px 6px rgba(150,20,80,0.5);
+    text-align: center;
+    animation: pulse 1.5s infinite ease-in-out;
+    padding: 0 20px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  button {
+    margin-top: 40px;
+    padding: 16px 32px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #ff4f8b;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(150,20,80,0.4);
+    transition: transform 0.2s;
+  }
+
+  button:active {
+    transform: scale(0.92);
+  }
+
+  .emoji {
+    position: fixed;
+    top: 100%;
+    font-size: 2em;
+    user-select: none;
+    pointer-events: none;
+    animation: flyUp linear forwards;
+  }
+
+  @keyframes flyUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh) translateX(var(--drift)) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <h1>te amoooo gathinhaa 💕</h1>
+  <button onclick="explodir()">botão do love</button>
+
+  <script>
+    const emojis = ['❤️','💖','💗','💘','🌸','🌷','🌹','💐','😻'];
+
+    function explodir() {
+      for (let i = 0; i < 25; i++) {
+        criarEmoji();
+      }
+    }
+
+    function criarEmoji() {
+      const el = document.createElement('div');
+      el.className = 'emoji';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      const duration = 2.5 + Math.random() * 2;
+      el.style.animationDuration = duration + 's';
+      el.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+      el.style.fontSize = (1.5 + Math.random() * 1.5) + 'em';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+  </script>
+
+</body>
+</html>
